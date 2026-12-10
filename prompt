@@ -1,0 +1,30 @@
+kannst du in Folie 14 diese Formel hinzfügen ohne den aktuellen Inhalt zu ändern und ohne neue Folie hinzufügen:
+Die Berechnung erfolgt in vier Schritten:
+1. Frames pro Sekunde
+$f=\frac{1000}{T}$
+Dabei ist:
+
+* $f$: Frames pro Sekunde
+* $T$: Zykluszeit in Millisekunden
+
+2. Bits pro Frame
+Für einen Classic-CAN-Frame:
+$B_{nominal}=g+8n+13$
+Darin ist:
+
+* $g=34$ für eine Standard-ID
+* $g=54$ für eine Extended-ID
+* $n$: Datenbytes
+* $13$: CRC/ACK/EOF/Interframe-Overhead
+
+Die konservative Worst-Case-Anzahl ergänzt Stuff-Bits:
+$B_{worst}=B_{nominal}+⌊\frac{B_{nominal}−1}{4}⌋$
+Für eine 8-Byte-Extended-CAN-Nachricht gilt:
+$B_{nominal}=54+8⋅8+13=131 Bit$
+$B_{worst}=131+29=160 Bit$
+3. Nachrichtenzusammenfassung
+Für jede Nachricht wird berechnet:
+$Beitrag=\frac{f⋅B}{R}⋅100$
+Dabei ist $R$ die Nominal-Bitrate.
+4. Gesamte Buslast
+$Busload=100∑_{i}\frac{\frac{1000}{T_{i}}⋅B_{i}}{R_{i}}$
